@@ -17,6 +17,7 @@ from framework.stream_printer import StreamPrinter
 from tools.describe_table import DESCRIBE_TABLE
 from tools.execute_sql import EXECUTE_SQL
 from tools.find_tables_by_column import FIND_TABLES_BY_COLUMN
+from tools.get_schema_rules import GET_SCHEMA_RULES
 from tools.list_schemas import LIST_SCHEMAS
 from tools.list_tables import LIST_TABLES
 from tools.submit_answer import SUBMIT_ANSWER
@@ -36,6 +37,7 @@ def create_tools() -> dict[str, Tool]:
         DESCRIBE_TABLE.name: DESCRIBE_TABLE,
         VALIDATE_SQL.name: VALIDATE_SQL,
         EXECUTE_SQL.name: EXECUTE_SQL,
+        GET_SCHEMA_RULES.name: GET_SCHEMA_RULES,
         FIND_TABLES_BY_COLUMN.name: FIND_TABLES_BY_COLUMN,
         # You can add your own tools here to test!
     }
