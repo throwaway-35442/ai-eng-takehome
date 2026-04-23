@@ -25,8 +25,9 @@ SUBMIT_ANSWER: Tool = Tool(
     name="submit_answer",
     description=(
         "Submit your final SQL query as the answer to the current question. "
-        "Use this tool when you are confident that your query correctly "
-        "answers the question."
+        "IMPORTANT: You MUST call validate_sql and then execute_sql on your query "
+        "before calling this tool. Only submit after both checks pass and the "
+        "results look correct."
     ),
     parameters={
         "type": "object",

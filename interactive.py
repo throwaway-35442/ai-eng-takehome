@@ -15,9 +15,11 @@ from framework.agent import Agent, Tool
 from framework.llm import OpenRouterConfig
 from framework.stream_printer import StreamPrinter
 from tools.describe_table import DESCRIBE_TABLE
+from tools.execute_sql import EXECUTE_SQL
 from tools.list_schemas import LIST_SCHEMAS
 from tools.list_tables import LIST_TABLES
 from tools.submit_answer import SUBMIT_ANSWER
+from tools.validate_sql import VALIDATE_SQL
 
 
 def create_tools() -> dict[str, Tool]:
@@ -31,6 +33,8 @@ def create_tools() -> dict[str, Tool]:
         LIST_SCHEMAS.name: LIST_SCHEMAS,
         LIST_TABLES.name: LIST_TABLES,
         DESCRIBE_TABLE.name: DESCRIBE_TABLE,
+        VALIDATE_SQL.name: VALIDATE_SQL,
+        EXECUTE_SQL.name: EXECUTE_SQL,
         # You can add your own tools here to test!
     }
 

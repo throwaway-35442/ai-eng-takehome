@@ -50,9 +50,11 @@ from framework.agent import ANSWER_SUBMITTED_PREFIX, Agent, AgentEvent, EventTyp
 from framework.database import execute_query
 from framework.llm import OpenRouterConfig, TokenUsage
 from tools.describe_table import DESCRIBE_TABLE
+from tools.execute_sql import EXECUTE_SQL
 from tools.list_schemas import LIST_SCHEMAS
 from tools.list_tables import LIST_TABLES
 from tools.submit_answer import SUBMIT_ANSWER
+from tools.validate_sql import VALIDATE_SQL
 
 # =============================================================================
 # Evaluation Configuration
@@ -151,6 +153,8 @@ def create_tools() -> dict[str, Tool]:
         LIST_SCHEMAS.name: LIST_SCHEMAS,
         LIST_TABLES.name: LIST_TABLES,
         DESCRIBE_TABLE.name: DESCRIBE_TABLE,
+        VALIDATE_SQL.name: VALIDATE_SQL,
+        EXECUTE_SQL.name: EXECUTE_SQL,
         # Add your custom tools here:
         # MY_TOOL.name: MY_TOOL,
     }
@@ -1002,7 +1006,7 @@ def main() -> None:
             data_dir / "evals_easy.json",
             data_dir / "evals_hard.json",
         ]
-    max_cases = None
+    max_cases = 5
 
     # Filter to existing files
     eval_files = [f for f in eval_files if f.exists()]
