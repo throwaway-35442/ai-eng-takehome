@@ -1,3 +1,14 @@
+## 2f7e216 — Add find_tables_by_column tool for cross-warehouse column search
+
+Adds a tool that does a case-insensitive substring search across every schema
+and table in the in-memory `SchemaCatalog`, returning `(schema, table)` pairs
+where any column name contains the search term, along with the specific matching
+column names. This lets the agent locate relevant tables by concept (e.g.
+"carrier", "district", "status") instead of iterating through all 76 schemas
+manually. Registered in `interactive.py` and `evaluation/evaluate.py`.
+
+---
+
 ## b49c5d2 — Add validate_sql and execute_sql tools; enforce validate→execute→submit workflow
 
 Adds two new agent tools wrapping `framework.database` helpers:
