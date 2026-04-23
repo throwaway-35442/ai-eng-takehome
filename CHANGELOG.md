@@ -1,3 +1,20 @@
+## ec2c545 — Add sample_table tool for schema disambiguation
+
+Adds `tools/sample_table.py`: a new tool that executes
+`SELECT * FROM schema.table LIMIT 10` and returns the results in the
+same pipe-separated format as `execute_sql`. This lets the agent inspect
+real data values from candidate tables before committing to a schema,
+addressing the most common failure pattern where the agent selected the
+wrong schema (e.g. `financial.trans` vs `Credit.charge`) when
+`find_tables_by_column` returned matches in multiple schemas.
+
+Updates the system prompt Step 2 to mention `sample_table` and instructs
+the agent to call it on each candidate table when `find_tables_by_column`
+returns multi-schema matches. Registered in both `interactive.py` and
+`evaluation/evaluate.py`.
+
+---
+
 ## fc0de1a — Add LLM-based schema resolution for guide files without explicit headers
 
 4 guide files (`financial_operations.md`, `basketball_reporting.md`,
@@ -14,6 +31,10 @@ before any tool triggers `get_catalog()`. The catalog is built exactly once
 (protected by the existing `_catalog_lock`), so LLM resolution runs at most once
 per process regardless of thread count. If no key is registered (e.g. during
 tests), the 4 files are skipped as before.
+
+(hard first 5: 3/5 correct)
+(hard: 26/64)
+(easy: 40/64)
 
 ---
 
