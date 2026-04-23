@@ -18,7 +18,7 @@ def get_schema_rules(schema_name: str) -> str:
             f"No business rules found for schema '{schema_name}'. "
             "Proceed using standard SQL conventions."
         )
-    return _SEPARATOR.join(guides)
+    return _SEPARATOR.join(guides) + f"---\n\n(You do not need to call get_schema_rules again for {schema_name} — the rules above are complete.)"
 
 
 GET_SCHEMA_RULES: Tool = Tool(

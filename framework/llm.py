@@ -56,7 +56,7 @@ class OpenRouterConfig:
     api_key: str = ""
     max_tokens: int = 100000
     temperature: float = 0.1
-    max_iterations: int = 30
+    max_iterations: int = 40
     # Provider routing - no restriction by default
     provider: dict[str, Any] = field(default_factory=dict)
     # Reasoning configuration
