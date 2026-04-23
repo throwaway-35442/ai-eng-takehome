@@ -351,7 +351,7 @@ class Agent:
             "If you're uncertain, make your best assumptions and proceed.\n\n"
             "MANDATORY TOOL SEQUENCE — follow this order for every task:\n"
             "1. Explore the schema with list_schemas, list_tables, and describe_table "
-            "   to understand available tables and columns.\n"
+            "   to understand available tables and columns.\nThere may be multiple relevant schemas and tables - you may call these tools multiple times before moving on."
             "2. Write your SQL query.\n"
             "3. Call validate_sql on the query. Fix any syntax errors and re-validate.\n"
             "4. Call execute_sql on the validated query. Inspect the results to confirm "
@@ -361,6 +361,7 @@ class Agent:
             "   expected data, call submit_answer with the final query.\n\n"
             "NEVER call submit_answer without first calling validate_sql and execute_sql. "
             "NEVER stop without calling submit_answer. "
+            "You may return to step 1 at any time to reconsider what schemas and tables you're using."
             "Do not provide answers as plain text — always use submit_answer with a "
             "valid SQL query that produces a dataframe containing the intended answer."
         )
