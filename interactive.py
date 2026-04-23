@@ -20,6 +20,7 @@ from tools.find_tables_by_column import FIND_TABLES_BY_COLUMN
 from tools.get_schema_rules import GET_SCHEMA_RULES
 from tools.list_schemas import LIST_SCHEMAS
 from tools.list_tables import LIST_TABLES
+from tools.sample_table import SAMPLE_TABLE
 from tools.submit_answer import SUBMIT_ANSWER
 from tools.validate_sql import VALIDATE_SQL
 
@@ -39,6 +40,7 @@ def create_tools() -> dict[str, Tool]:
         EXECUTE_SQL.name: EXECUTE_SQL,
         GET_SCHEMA_RULES.name: GET_SCHEMA_RULES,
         FIND_TABLES_BY_COLUMN.name: FIND_TABLES_BY_COLUMN,
+        SAMPLE_TABLE.name: SAMPLE_TABLE,
         # You can add your own tools here to test!
     }
 
