@@ -235,6 +235,9 @@ class Agent:
     """
 
     def __init__(self, config: OpenRouterConfig, tools: dict[str, Tool]):
+        from framework.schema_catalog import register_api_key
+        register_api_key(config.api_key)
+
         self.config = config
         self.tools: dict[str, Tool] = tools  # mapping from tool name to tool object
         self.client: OpenRouterClient = OpenRouterClient(config)
