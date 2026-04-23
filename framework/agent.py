@@ -370,6 +370,7 @@ class Agent:
             "NEVER call submit_answer without first calling validate_sql and execute_sql. "
             "NEVER stop without calling submit_answer. "
             "You may return to step 2 at any time to reconsider schemas and tables.\n"
+            "Don't return empty responses - all responses should have tool calls.\n"
             "Do not provide answers as plain text — always use submit_answer with a "
             "valid SQL query that produces a dataframe containing the intended answer."
         )

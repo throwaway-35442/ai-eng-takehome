@@ -1010,7 +1010,7 @@ def main() -> None:
             data_dir / "evals_easy.json",
             data_dir / "evals_hard.json",
         ]
-    max_cases = 5
+    max_cases = None
 
     # Filter to existing files
     eval_files = [f for f in eval_files if f.exists()]
