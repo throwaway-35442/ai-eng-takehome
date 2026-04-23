@@ -1,3 +1,22 @@
+## fc0de1a — Add LLM-based schema resolution for guide files without explicit headers
+
+4 guide files (`financial_operations.md`, `basketball_reporting.md`,
+`hockey_analytics.md`, `yelp_review_standards.md`) have no parenthetical schema
+declaration in their first line and were previously uncatalogued. Adds
+`_resolve_schemas_via_llm()` to `schema_catalog.py`: when a guide file's header
+can't be parsed, the LLM is given the full file content and the complete list of
+schema names and asked to return a JSON array of schemas the rules explicitly
+apply to (no speculation).
+
+The API key is propagated to the catalog build via a new `register_api_key()`
+function. `Agent.__init__` calls `register_api_key()` so the key is always set
+before any tool triggers `get_catalog()`. The catalog is built exactly once
+(protected by the existing `_catalog_lock`), so LLM resolution runs at most once
+per process regardless of thread count. If no key is registered (e.g. during
+tests), the 4 files are skipped as before.
+
+---
+
 ## 109d350 — Add guide catalog and get_schema_rules tool for business-rule retrieval
 
 Extends `SchemaCatalog` in `framework/schema_catalog.py` to load all business-rule
@@ -13,6 +32,8 @@ Adds a `get_schema_rules` tool that returns the full markdown rule set(s) for a
 given schema, and updates the system prompt to make it step 1 of the mandatory
 tool sequence — ensuring the agent always reads applicable business rules before
 writing SQL. Registered in `interactive.py` and `evaluation/evaluate.py`.
+
+(hard first 5: 3/5 correct)
 
 ---
 
