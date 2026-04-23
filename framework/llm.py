@@ -65,7 +65,7 @@ class OpenRouterConfig:
     # If no data is received within this time, the request will timeout
     first_token_timeout: float = 10.0
     # Context compression settings (reduces token usage on long conversations)
-    compress_context: bool = True  # Enable context compression
+    compress_context: bool = False  # Enable context compression
     compress_keep_recent: int = 8  # Number of recent tool results to keep in full
     compress_max_chars: int = 300  # Max chars for truncated older results
 

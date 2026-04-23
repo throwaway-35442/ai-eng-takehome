@@ -1,3 +1,15 @@
+## 4890832 - SQL instructions
+
+- be more specific about how to create the right calculation, not being overly restrictive with WHERE clauses, and confirming the output shape matches the instructions
+
+(eval hard: 32/64)
+(eval easy: 43/64)
+
+## a574dc7 - Application of business rules and additional instructions for tool calling
+
+- more specific about when a business rule should be applied
+- specific instructions about repeated tool calls, bump up max_iterations
+
 ## ec2c545 — Add sample_table tool for schema disambiguation
 
 Adds `tools/sample_table.py`: a new tool that executes
@@ -12,6 +24,8 @@ Updates the system prompt Step 2 to mention `sample_table` and instructs
 the agent to call it on each candidate table when `find_tables_by_column`
 returns multi-schema matches. Registered in both `interactive.py` and
 `evaluation/evaluate.py`.
+
+(hard first 5: 3/5 correct)
 
 ---
 
