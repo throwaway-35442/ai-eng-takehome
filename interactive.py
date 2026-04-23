@@ -14,6 +14,9 @@ from rich.prompt import Prompt
 from framework.agent import Agent, Tool
 from framework.llm import OpenRouterConfig
 from framework.stream_printer import StreamPrinter
+from tools.describe_table import DESCRIBE_TABLE
+from tools.list_schemas import LIST_SCHEMAS
+from tools.list_tables import LIST_TABLES
 from tools.submit_answer import SUBMIT_ANSWER
 
 
@@ -25,6 +28,9 @@ def create_tools() -> dict[str, Tool]:
     """
     return {
         SUBMIT_ANSWER.name: SUBMIT_ANSWER,
+        LIST_SCHEMAS.name: LIST_SCHEMAS,
+        LIST_TABLES.name: LIST_TABLES,
+        DESCRIBE_TABLE.name: DESCRIBE_TABLE,
         # You can add your own tools here to test!
     }
 

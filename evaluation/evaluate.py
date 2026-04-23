@@ -49,6 +49,9 @@ from evaluation.compare import loosely_compare_dataframes
 from framework.agent import ANSWER_SUBMITTED_PREFIX, Agent, AgentEvent, EventType, Tool
 from framework.database import execute_query
 from framework.llm import OpenRouterConfig, TokenUsage
+from tools.describe_table import DESCRIBE_TABLE
+from tools.list_schemas import LIST_SCHEMAS
+from tools.list_tables import LIST_TABLES
 from tools.submit_answer import SUBMIT_ANSWER
 
 # =============================================================================
@@ -145,6 +148,9 @@ def create_tools() -> dict[str, Tool]:
     """
     return {
         SUBMIT_ANSWER.name: SUBMIT_ANSWER,
+        LIST_SCHEMAS.name: LIST_SCHEMAS,
+        LIST_TABLES.name: LIST_TABLES,
+        DESCRIBE_TABLE.name: DESCRIBE_TABLE,
         # Add your custom tools here:
         # MY_TOOL.name: MY_TOOL,
     }
