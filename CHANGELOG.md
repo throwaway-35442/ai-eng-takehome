@@ -1,3 +1,21 @@
+## 109d350 — Add guide catalog and get_schema_rules tool for business-rule retrieval
+
+Extends `SchemaCatalog` in `framework/schema_catalog.py` to load all business-rule
+markdown files from `evaluation/data/guides/` at catalog build time. Each file's
+first line is parsed for a parenthetical schema declaration (e.g.
+`(employee Database)` or `(world / Countries Databases)`) to determine which
+schemas it applies to; files without a parseable declaration are skipped
+gracefully (4 of 50 files fall into this category due to non-conforming headers).
+The 46 parseable files are indexed by lowercased schema name for case-insensitive
+lookup.
+
+Adds a `get_schema_rules` tool that returns the full markdown rule set(s) for a
+given schema, and updates the system prompt to make it step 1 of the mandatory
+tool sequence — ensuring the agent always reads applicable business rules before
+writing SQL. Registered in `interactive.py` and `evaluation/evaluate.py`.
+
+---
+
 ## 2f7e216 — Add find_tables_by_column tool for cross-warehouse column search
 
 Adds a tool that does a case-insensitive substring search across every schema
@@ -7,11 +25,15 @@ column names. This lets the agent locate relevant tables by concept (e.g.
 "carrier", "district", "status") instead of iterating through all 76 schemas
 manually. Registered in `interactive.py` and `evaluation/evaluate.py`.
 
+(easy first 5: 5/5 correct)
+(hard first 5: 2/5 correct)
+
 ---
 
 ## b49c5d2 — Add validate_sql and execute_sql tools; enforce validate→execute→submit workflow
 
 Adds two new agent tools wrapping `framework.database` helpers:
+
 - `validate_sql`: checks SQL syntax via SQLGlot before execution
 - `execute_sql`: runs the query against DuckDB and returns a preview of up to 20 rows so the agent can confirm the results are correct
 
